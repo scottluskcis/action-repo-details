@@ -1,10 +1,9 @@
-
-import { fileURLToPath } from 'url';
-import { dirname } from 'path';
-import globals from 'globals';
-import pluginJs from '@eslint/js';
-import tsEslintPlugin from '@typescript-eslint/eslint-plugin';
-import tsEslintParser from '@typescript-eslint/parser';
+import { fileURLToPath } from "url";
+import { dirname } from "path";
+import globals from "globals";
+import pluginJs from "@eslint/js";
+import tsEslintPlugin from "@typescript-eslint/eslint-plugin";
+import tsEslintParser from "@typescript-eslint/parser";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -12,22 +11,22 @@ const __dirname = dirname(__filename);
 /** @type {import('eslint').Linter.Config} */
 export default [
   {
-    files: ['**/*.{js,mjs,cjs,ts}'],
-    ignores: ['dist/'],
+    files: ["**/*.{js,mjs,cjs,ts}"],
+    ignores: ["dist/"],
     languageOptions: {
       globals: {
         ...globals.browser,
         ...globals.node,
-        ...globals.jest, 
+        ...globals.jest,
       },
       parser: tsEslintParser,
       parserOptions: {
-        project: './tsconfig.json',
+        project: "./tsconfig.json",
         tsconfigRootDir: __dirname,
       },
     },
     plugins: {
-      '@typescript-eslint': tsEslintPlugin,
+      "@typescript-eslint": tsEslintPlugin,
     },
     rules: {
       ...pluginJs.configs.recommended.rules,
